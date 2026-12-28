@@ -19,6 +19,47 @@
 .admin-calls-table{min-width:1000px}.admin-calls-table td{vertical-align:middle}.admin-call-id{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10px;overflow-wrap:anywhere;max-width:190px}.admin-call-actions{display:flex;gap:5px;flex-wrap:wrap}.admin-call-status{white-space:nowrap}
 @media(max-width:720px){.admin-calls-table{min-width:920px}}
 </style>
+<style id="rgplus">
+:root{--rg-r:18px}
+body{background:radial-gradient(1100px 420px at 90% -10%,#117f7318,transparent),var(--surface)}
+.topbar{backdrop-filter:blur(14px);background:#ffffffe8;box-shadow:0 6px 24px #1d3b3410}
+.card{box-shadow:0 1px 2px #1d3b340d,0 12px 30px #1d3b340f}
+.stat{position:relative;overflow:hidden;transition:transform .2s}.stat:hover{transform:translateY(-3px)}
+.stat:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--brand),#5ec4ac)}
+.sidebar{max-height:calc(100vh - 110px);overflow:auto}
+.brand-mark{background:linear-gradient(140deg,var(--brand),var(--brand-dark))}
+.rg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:9px}
+.rg-tool{display:flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:13px;padding:10px;font-size:12px;text-align:right}
+.rg-tool>button{border:0;background:none;color:inherit;padding:0;font-size:12px;text-align:right}.rg-tool .run{flex:1}
+.rg-tool.on{border-color:var(--brand);background:var(--brand-soft)}.rg-tool small{color:var(--muted);min-width:22px}
+.rg-h{font-size:13px;margin:18px 0 9px}.rg-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.rg-in{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:8px 10px;font-size:12px;max-width:100%}
+textarea.rg-in{width:100%;min-height:130px}
+#rgCanvas{max-width:100%;border-radius:14px;border:1px dashed var(--brand);background:#8881}
+.rg-bar{display:grid;grid-template-columns:90px 1fr 40px;gap:8px;font-size:11px;align-items:center;margin:5px 0}.rg-bar i{height:9px;border-radius:9px;background:var(--brand)}
+.rg-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}.rg-gal img{width:100%;border-radius:12px}
+.rg-dev{text-align:center;font-size:11px;color:var(--muted);padding:22px 12px;line-height:2}.rg-dev b{color:var(--ink)}
+.rg-fab{position:fixed;bottom:18px;left:18px;z-index:20;width:42px;height:42px;border-radius:50%;border:0;background:var(--brand);color:#fff;display:none}
+.rg-over{position:fixed;inset:0;z-index:50;background:#10201ccc;display:grid;place-items:center;padding:16px}
+.rg-box{background:var(--paper);color:var(--ink);border-radius:var(--rg-r);padding:18px;width:min(540px,100%);max-height:80vh;overflow:auto}
+.rg-box pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+.rg-dark{--ink:#e6efec;--muted:#98aaa4;--line:#2a3a36;--paper:#17231f;--surface:#0f1916;--brand-soft:#1d3a33;color-scheme:dark}
+.rg-dark :is(.topbar,.card,.sidebar,.modal,.auth-card,.btn:not(.primary),.owner-chip,.connection,.search,.select,.inline-filter,.field input,.field textarea,.field select,.post-card,.sticker-admin-item,th,.review-metric,.close){background:var(--paper);color:var(--ink);border-color:var(--line)}
+.rg-dark :is(td,.activity-copy,.activity-copy b,.diag-copy,.diag-copy b,.user-cell b,.ad-cell b,.channel-name b,.nav button,.review-metric b,.monitoring-table .feature-name){color:var(--ink)}
+.rg-dark :is(.notice,.diag-summary,.monitoring-banner,.danger-callout,.channel-message){background:#1c2d28;color:var(--ink);border-color:var(--line)}
+.rg-dark .notice b,.rg-dark .monitoring-banner b{color:inherit}.rg-dark .auth-layer{background:#0f1916ee}.rg-dark .nav button.active{background:var(--brand-soft)}
+.rg-compact :is(.panel,.stat){padding:10px}.rg-compact td{padding:6px}
+.rg-contrast{--muted:var(--ink);--line:#68807a}
+.rg-still *{transition:none!important;animation:none!important}
+.rg-noside .sidebar{display:none}.rg-noside .layout{grid-template-columns:1fr}
+.rg-wide .layout{width:calc(100% - 24px)}
+.rg-zebra tbody tr:nth-child(even){background:#117f7310}
+.rg-hover tbody tr:hover{background:#117f7322}
+.rg-sticky .table-wrap{max-height:60vh}.rg-sticky th{position:sticky;top:0}
+.rg-blur :is(td,.activity-copy,.owner-chip){filter:blur(5px)}
+.rg-nowrap td{white-space:nowrap}
+@media print{.topbar,.sidebar,.rg-fab,.auth-layer,.head-tools,.inline-tools{display:none!important}.layout{display:block;width:100%}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -59,6 +100,8 @@
 <div class="modal-backdrop" id="adModal" role="dialog" aria-modal="true" aria-labelledby="adModalTitle"><div class="modal"><div class="modal-header"><h2 id="adModalTitle">إعلان جديد</h2><button class="close" data-close="adModal" aria-label="إغلاق">×</button></div><form id="adForm"><input type="hidden" id="adId"><div class="form-grid"><div class="field span-two"><label for="adTitle">العنوان</label><input id="adTitle" required></div><div class="field span-two"><label for="adBody">النص</label><textarea id="adBody" required></textarea></div><div class="field span-two"><label for="adUrl">رابط الوجهة (اختياري)</label><input id="adUrl" type="url" placeholder="https://example.com"><div class="field-help">يجب أن يكون الرابط فارغًا أو يبدأ بـ HTTPS؛ ويظل التحقق الخادمي مطلوبًا.</div></div><div class="field"><label for="adStatus">الحالة</label><select id="adStatus"><option value="draft">مسودة</option><option value="active">فعال</option><option value="paused">متوقف</option><option value="archived">مؤرشف</option></select></div><div class="field"><label for="adStarts">يبدأ في (اختياري)</label><input id="adStarts" type="datetime-local"></div><div class="field span-two"><label for="adEnds">ينتهي في (اختياري)</label><input id="adEnds" type="datetime-local"></div></div><div class="auth-msg" id="adError" role="status"></div><div class="modal-actions"><button class="btn primary" id="saveAdBtn" type="submit">حفظ عبر RPC</button><button class="btn" type="button" data-close="adModal">إلغاء</button></div></form></div></div>
 <div class="modal-backdrop" id="blockModal" role="dialog" aria-modal="true" aria-labelledby="blockModalTitle"><div class="modal"><div class="modal-header"><h2 id="blockModalTitle">تأكيد إجراء الحساب</h2><button class="close" data-close="blockModal" aria-label="إغلاق">×</button></div><div class="danger-callout" id="blockAccountSummary"></div><form id="blockForm"><div class="field" id="blockReasonWrap"><label for="blockReason">سبب الحظر (اختياري)</label><textarea id="blockReason" maxlength="500" placeholder="سبب إداري اختياري، حتى 500 حرفًا"></textarea></div><div class="modal-actions"><button class="btn danger" id="confirmBlockBtn" type="submit">تأكيد</button><button class="btn" type="button" data-close="blockModal">إلغاء</button></div></form></div></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>/* RG+ : التقاط عميل Supabase دون تعديل الكود الأصلي */
+(()=>{const s=window.supabase;if(!s||!s.createClient)return;const make=s.createClient;window.supabase=Object.assign({},s,{createClient:(...a)=>(window.__rgClient=make(...a))});})();</script>
 <script>
 (()=>{'use strict';
 const SUPABASE_URL='https://bbamrthmvewxkbqlkgnj.supabase.co';
@@ -259,6 +302,209 @@ const baseRenderAccountsForProgress=renderAccounts;renderAccounts=function(rows)
 const baseClearViewsForProgress=clearPrivateViews;clearPrivateViews=function(){baseClearViewsForProgress();resetAdminProgress()};
 
 configure();
+})();
+</script>
+<script>/* RG+ : طبقة إضافية مستقلة — المطور خالد السلطان */
+(()=>{'use strict';
+const DEV='خالد السلطان',ABOUT='khalidsayf2020@gmail.com',
+CONTACT='khalidsayf2020@gmail.com';
+const q=(s,r=document)=>r.querySelector(s),qa=(s,r=document)=>[...r.querySelectorAll(s)];
+const el=(t,text,cls)=>{const n=document.createElement(t);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem('rg_'+k));return v??d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem('rg_'+k,JSON.stringify(v))}catch{}};
+const root=document.documentElement,history_=[],adminErrors=[];
+function say(t){const e=q('#toast');history_.unshift(new Date().toLocaleTimeString('ar')+' — '+t);history_.length=Math.min(history_.length,50);e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),3200)}
+function box(title,body){const o=el('div',null,'rg-over'),b=el('div',null,'rg-box');b.append(el('h3',title),typeof body==='string'?el('pre',body):body);const x=el('button','إغلاق','btn');x.onclick=()=>o.remove();b.append(x);o.append(b);o.onclick=e=>{if(e.target===o)o.remove()};document.body.append(o);return o}
+const copy=async t=>{try{await navigator.clipboard.writeText(t);say('تم النسخ')}catch{box('انسخ يدويًا',t)}};
+function down(name,text,type='text/plain'){const a=el('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+const cell=v=>{v=String(v??'');if(/^\s*[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+const csv=(name,rows)=>rows.length?down(name,rows.map(r=>r.map(cell).join(',')).join('\r\n'),'text/csv'):say('لا توجد بيانات');
+const db=()=>{const c=window.__rgClient;if(!c)throw new Error('لم يتم الاتصال بـ Supabase');return c};
+async function ok(p){const {data,error}=await p;if(error)throw error;return data}
+const guard=fn=>async(...a)=>{try{await fn(...a)}catch(e){const m=e?.message||String(e);say(/rg_|ad_media|user_devices|app_errors|schema cache|Bucket/i.test(m)?'شغّل ملف rgnoon-plus.sql في Supabase أولًا':'تعذر التنفيذ: '+m)}};
+const fmt=v=>v?new Date(v).toLocaleString('ar'):'—';
+
+/* ---------- الصفحات ---------- */
+const nav=q('.nav'),main=q('.main');
+function page(id,title,icon,html){const b=el('button',icon+' '+title);b.dataset.page=id;b.onclick=()=>go(id);nav.append(b);const s=el('section',null,'section');s.id='page-'+id;s.innerHTML='<div class="page-head"><div><h1></h1></div></div>'+html;q('h1',s).textContent=title;main.append(s);return s}
+function go(id){const b=q('.nav button[data-page="'+id+'"]');if(!b)return;if(!id.startsWith('rg'))return b.click();qa('.nav button').forEach(x=>x.classList.toggle('active',x===b));qa('.section').forEach(s=>s.classList.toggle('active',s.id==='page-'+id));save('page',id);if(id==='rgdevices')loadDevices();if(id==='rgerrors')loadErrors();if(id==='rgads')loadMedia()}
+const current=()=>q('.section.active'),table=()=>q('table',current())||(say('لا يوجد جدول في هذه الصفحة'),null);
+const matrix=t=>qa('tr',t).filter(r=>!r.hidden).map(r=>qa('th,td',r).filter(c=>!c.hidden).map(c=>c.innerText.trim()));
+
+page('rgtools','مركز الأدوات','🧰','<input class="rg-in" id="rgFind" placeholder="ابحث في الميزات…" style="width:100%"><div id="rgList"></div>');
+page('rgads','إعلان بصورة','🖼️',`<div class="card panel"><div class="rg-row"><input type="file" id="rgFile" accept="image/*" class="rg-in"><select id="rgAd" class="rg-in"><option value="">اختر الإعلان…</option></select><button class="btn" id="rgAdsLoad">جلب الإعلانات</button><button class="btn primary" id="rgUpload">رفع الصورة</button></div><p class="field-help">اسحب صورة إلى المربع أو الصقها. أنشئ الإعلان أولًا من قسم «الإعلانات» ثم اربط الصورة به.</p><canvas id="rgCanvas" width="640" height="360"></canvas><div id="rgSize" class="field-help"></div></div><h3 class="rg-h">الصور المرفوعة</h3><div id="rgGal" class="rg-gal"></div>`);
+page('rgdevices','أجهزة المسجلين','📱',`<div class="card panel"><div class="rg-row"><input class="rg-in" id="rgDevFind" placeholder="ابحث بالاسم أو الجهاز"><select class="rg-in" id="rgDevType"><option value="">كل الأنواع</option><option>هاتف</option><option>جهاز لوحي</option><option>كمبيوتر</option></select><button class="btn" id="rgDevLoad">تحديث</button></div><div id="rgChart"></div><div class="table-wrap"><table><thead><tr><th>المستخدم</th><th>اسم الجهاز</th><th>النوع</th><th>النظام</th><th>المتصفح</th><th>أول تسجيل</th><th>آخر ظهور</th></tr></thead><tbody id="rgDevBody"></tbody></table></div></div>`);
+page('rgerrors','إصلاح الأعطال','🛠️',`<div class="card panel"><div class="rg-row"><select class="rg-in" id="rgErrState"><option value="open">المفتوحة</option><option value="resolved">المحلولة</option><option value="">الكل</option></select><button class="btn" id="rgErrLoad">تحديث</button></div><div class="table-wrap"><table><thead><tr><th>العطل</th><th>الجهاز</th><th>الوقت</th><th>السبب المحتمل</th><th>إجراء</th></tr></thead><tbody id="rgErrBody"></tbody></table></div></div>`);
+
+/* ---------- صورة الإعلان ---------- */
+const cv=q('#rgCanvas'),cx=cv.getContext('2d');let img=null,edit={};
+const reset=()=>edit={w:1280,ratio:0,rot:0,flip:false,filter:'none',mark:'',type:'image/jpeg',q:.85};reset();
+function draw(){if(!img)return say('اختر صورة أولًا');const turn=edit.rot%180!==0;let sw=img.width,sh=img.height,sx=0,sy=0;const r=edit.ratio&&(turn?1/edit.ratio:edit.ratio);if(r){if(sw/sh>r){sx=(sw-sh*r)/2;sw=sh*r}else{sy=(sh-sw/r)/2;sh=sw/r}}const k=Math.min(1,edit.w/(turn?sh:sw)),dw=sw*k,dh=sh*k;cv.width=turn?dh:dw;cv.height=turn?dw:dh;cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.save();cx.translate(cv.width/2,cv.height/2);cx.rotate(edit.rot*Math.PI/180);cx.scale(edit.flip?-1:1,1);cx.filter=edit.filter;cx.drawImage(img,sx,sy,sw,sh,-dw/2,-dh/2,dw,dh);cx.restore();if(edit.mark){cx.font='bold '+Math.max(14,cv.width/28)+'px Tahoma';cx.fillStyle='#fff';cx.shadowColor='#000';cx.shadowBlur=6;cx.textAlign='left';cx.fillText(edit.mark,16,cv.height-18);cx.shadowBlur=0}cv.toBlob(b=>q('#rgSize').textContent=Math.round(cv.width)+'×'+Math.round(cv.height)+' · '+Math.round(b.size/1024)+' ك.ب',edit.type,edit.q)}
+function pick(f){if(!f||!f.type.startsWith('image/'))return say('الملف ليس صورة');if(f.size>10*1024*1024)return say('الحد الأقصى 10 ميجابايت');const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{img=i;reset();draw();URL.revokeObjectURL(u)};i.onerror=()=>say('تعذر قراءة الصورة');i.src=u}
+const change=p=>{go('rgads');if(!img)return say('اختر صورة أولًا');Object.assign(edit,p);draw()};
+q('#rgFile').onchange=e=>pick(e.target.files[0]);
+cv.ondragover=e=>e.preventDefault();cv.ondrop=e=>{e.preventDefault();pick(e.dataTransfer.files[0])};
+document.addEventListener('paste',e=>{const f=[...e.clipboardData.files][0];if(f&&current()?.id==='page-rgads')pick(f)});
+const loadAdList=guard(async()=>{const rows=await ok(db().rpc('admin_list_ads',{p_status:null,p_limit:100,p_offset:0}));const s=q('#rgAd');s.length=1;rows.forEach(a=>s.add(new Option(a.title,a.id)));say('تم جلب '+rows.length+' إعلان')});
+const upload=guard(async()=>{const id=q('#rgAd').value;if(!img||!id)return say('اختر الصورة والإعلان');const blob=await new Promise(r=>cv.toBlob(r,edit.type,edit.q));if(blob.size>2*1024*1024)return say('بعد الضغط يجب ألا تتجاوز 2 ميجابايت');const path=id+'/'+Date.now()+(blob.type==='image/webp'?'.webp':blob.type==='image/png'?'.png':'.jpg');await ok(db().storage.from('ad-images').upload(path,blob,{contentType:blob.type}));const old=await ok(db().from('ad_media').select('path').eq('ad_id',id));await ok(db().from('ad_media').upsert({ad_id:id,path}));if(old.length)await db().storage.from('ad-images').remove(old.map(o=>o.path));say('تم رفع صورة الإعلان');loadMedia()});
+const url=p=>db().storage.from('ad-images').getPublicUrl(p).data.publicUrl;
+const loadMedia=guard(async()=>{const rows=await ok(db().from('ad_media').select('*').order('created_at',{ascending:false}).limit(60));const g=q('#rgGal');g.replaceChildren();if(!rows.length)g.append(el('div','لا توجد صور بعد','empty'));rows.forEach(r=>{const c=el('div',null,'card panel'),i=el('img'),a=el('button','نسخ الرابط','btn small'),d=el('button','حذف','btn small danger');i.src=url(r.path);i.alt='صورة إعلان';a.onclick=()=>copy(i.src);d.onclick=guard(async()=>{if(!confirm('حذف الصورة؟'))return;await ok(db().storage.from('ad-images').remove([r.path]));await ok(db().from('ad_media').delete().eq('ad_id',r.ad_id));loadMedia()});c.append(i,a,d);g.append(c)})});
+q('#rgAdsLoad').onclick=loadAdList;q('#rgUpload').onclick=upload;
+
+/* ---------- الأجهزة ---------- */
+let devices=[];
+const loadDevices=guard(async()=>{devices=await ok(db().from('user_devices').select('*').order('last_seen',{ascending:false}).limit(1000));showDevices()});
+const shown=()=>{const f=q('#rgDevFind').value.toLowerCase(),t=q('#rgDevType').value;return devices.filter(d=>(!t||d.device_type===t)&&[d.user_label,d.device_name,d.os].join(' ').toLowerCase().includes(f))};
+function showDevices(){const b=q('#rgDevBody');b.replaceChildren();const rows=shown();rows.forEach(d=>{const r=el('tr');[d.user_label||d.user_id,d.device_name,d.device_type,d.os,d.browser,fmt(d.first_seen),fmt(d.last_seen)].forEach(v=>r.append(el('td',v||'—')));b.append(r)});if(!rows.length){const td=el('td','لا توجد أجهزة','empty');td.colSpan=7;const r=el('tr');r.append(td);b.append(r)}}
+const count=(a,k)=>a.reduce((m,x)=>(m[x[k]||'غير معروف']=(m[x[k]||'غير معروف']||0)+1,m),{});
+function chart(key){go('rgdevices');const h=q('#rgChart'),m=count(devices,key),max=Math.max(1,...Object.values(m));h.replaceChildren();Object.entries(m).forEach(([n,v])=>{const r=el('div',null,'rg-bar'),i=el('i');i.style.width=v/max*100+'%';r.append(el('span',n),i,el('b',v));h.append(r)});if(!devices.length)say('اضغط تحديث لجلب الأجهزة')}
+q('#rgDevLoad').onclick=loadDevices;q('#rgDevFind').oninput=showDevices;q('#rgDevType').onchange=showDevices;
+
+/* ---------- الأعطال ---------- */
+let errors=[],seen=null;
+const cause=m=>/fetch|network|timeout/i.test(m)?'انقطاع الشبكة أو تعذر الوصول للخادم':/permission|policy|42501|401|403/i.test(m)?'صلاحيات RLS أو انتهاء الجلسة':/undefined|null/i.test(m)?'قراءة قيمة غير موجودة قبل تحميلها':/quota|storage/i.test(m)?'امتلاء تخزين الجهاز':/syntax|json/i.test(m)?'استجابة أو كود بصيغة غير صحيحة':'يحتاج مراجعة التفاصيل';
+const loadErrors=guard(async()=>{let s=db().from('app_errors').select('*').order('created_at',{ascending:false}).limit(300);const st=q('#rgErrState').value;if(st)s=s.eq('status',st);errors=await ok(s);const b=q('#rgErrBody');b.replaceChildren();errors.forEach(e=>{const r=el('tr');[e.message,e.device_name,fmt(e.created_at),cause(e.message)].forEach(v=>r.append(el('td',v||'—')));const a=el('td'),d=el('button','تفاصيل','btn small'),m=el('button',e.status==='open'?'تم الحل':'إعادة فتح','btn small');d.onclick=()=>box('تفاصيل العطل',e.message+'\n'+(e.stack||'')+'\n'+(e.page||''));m.onclick=guard(async()=>{await ok(db().from('app_errors').update({status:e.status==='open'?'resolved':'open'}).eq('id',e.id));loadErrors()});a.append(d,m);r.append(a);b.append(r)});if(!errors.length){const r=el('tr'),td=el('td','لا توجد أعطال','empty');td.colSpan=5;r.append(td);b.append(r)}});
+q('#rgErrLoad').onclick=loadErrors;q('#rgErrState').onchange=loadErrors;
+addEventListener('error',e=>adminErrors.push(fmt(Date.now())+' '+e.message));
+addEventListener('unhandledrejection',e=>adminErrors.push(fmt(Date.now())+' '+(e.reason?.message||e.reason)));
+
+/* ---------- الميزات ---------- */
+const F=[];let group='';
+const G=n=>group=n,add=(name,run)=>F.push({group,name,run,n:F.length+1});
+const toggles=load('toggles',{}),boot=[];
+function T(name,key,effect){const apply=()=>effect?effect(!!toggles[key]):root.classList.toggle(key,!!toggles[key]);add(name,()=>{toggles[key]=!toggles[key];save('toggles',toggles);apply();render();say(name+(toggles[key]?' — مفعّل':' — متوقف'))});F.at(-1).key=key;boot.push(apply)}
+const ask=(t,d='')=>prompt(t,d)?.trim();
+
+G('المظهر');
+T('الوضع الليلي','rg-dark');
+T('مطابقة مظهر الجهاز','rg-auto',on=>{if(on)root.classList.toggle('rg-dark',matchMedia('(prefers-color-scheme: dark)').matches)});
+const brand=c=>{root.style.setProperty('--brand',c);root.style.setProperty('--brand-dark',c)};
+add('اختيار لون الواجهة',()=>{const i=el('input');i.type='color';i.value=load('brand','#117f73');i.oninput=()=>{brand(i.value);save('brand',i.value)};box('لون الواجهة',i)});
+const zoom=d=>{const z=Math.min(1.3,Math.max(.85,load('zoom',1)+d));save('zoom',z);q('.layout').style.zoom=z};
+add('تكبير الواجهة',()=>zoom(.08));add('تصغير الواجهة',()=>zoom(-.08));
+T('العرض المضغوط','rg-compact');T('تباين عالٍ','rg-contrast');T('إيقاف الحركة','rg-still');T('إخفاء القائمة الجانبية','rg-noside');T('عرض كامل الشاشة أفقيًا','rg-wide');
+
+G('التنقل');
+add('لوحة الأوامر Ctrl+K',palette);
+add('ملء الشاشة',()=>document.fullscreenElement?document.exitFullscreen():root.requestFullscreen());
+add('دليل الاختصارات',()=>box('الاختصارات','Ctrl+K بحث الأوامر\nAlt+1..9 التنقل بين الأقسام\nAlt+D الوضع الليلي\nEsc إغلاق نوافذ الأدوات'));
+T('تذكر آخر قسم','rg-remember',()=>{});T('زر العودة للأعلى','rg-top',on=>fab.style.display=on?'block':'none');
+add('مشاركة رابط اللوحة',()=>copy(location.href.split('#')[0]));
+add('القسم التالي',()=>step(1));add('القسم السابق',()=>step(-1));
+add('المفضلة',()=>box('المفضلة',listOf(load('fav',[]))));add('آخر ما استخدمت',()=>box('الأخيرة',listOf(load('recent',[]))));
+
+G('الجداول');
+add('تصفية سريعة',()=>{const t=table();if(!t)return;const v=(prompt('كلمة البحث (فارغ للإلغاء)')||'').toLowerCase();qa('tbody tr',t).forEach(r=>r.hidden=!r.innerText.toLowerCase().includes(v))});
+let dir=1;add('ترتيب حسب عمود',()=>{const t=table();if(!t)return;const i=+ask('رقم العمود','1')-1;if(!(i>=0))return;dir=-dir;const b=t.tBodies[0];[...b.rows].sort((a,c)=>dir*(a.cells[i]?.innerText||'').localeCompare(c.cells[i]?.innerText||'','ar',{numeric:true})).forEach(r=>b.append(r))});
+add('نسخ الجدول',()=>{const t=table();if(t)copy(matrix(t).map(r=>r.join('\t')).join('\n'))});
+add('تصدير CSV',()=>{const t=table();if(t)csv('table.csv',matrix(t))});
+add('تصدير JSON',()=>{const t=table();if(t)down('table.json',JSON.stringify(matrix(t),null,2),'application/json')});
+add('طباعة الصفحة / PDF',()=>print());
+add('إخفاء عمود',()=>{const t=table();if(!t)return;const v=ask('رقم العمود (0 لإظهار الكل)','1');if(v==null)return;const i=+v;qa('tr',t).forEach(r=>[...r.cells].forEach((c,n)=>{if(!i)c.hidden=false;else if(n===i-1)c.hidden=true}))});
+T('تلوين الصفوف بالتناوب','rg-zebra');T('تمييز الصف عند المرور','rg-hover');T('تثبيت رأس الجدول','rg-sticky');T('منع التفاف النص','rg-nowrap');
+add('عدد الصفوف',()=>{const t=table();if(t)say('الصفوف الظاهرة: '+qa('tbody tr',t).filter(r=>!r.hidden&&!q('.empty,.loading',r)).length)});
+T('نسخ الخلية بالنقر المزدوج','rg-cell',()=>{});
+
+G('إعلان الصورة');
+add('رفع صورة إعلان',()=>{go('rgads');q('#rgFile').click()});
+add('ضغط عالٍ للصورة',()=>change({q:.6}));add('جودة عالية',()=>change({q:.95}));add('تحويل إلى WebP',()=>change({type:'image/webp'}));
+add('مقاس بانر 16:9',()=>change({ratio:16/9}));add('مقاس مربع 1:1',()=>change({ratio:1}));add('مقاس ستوري 9:16',()=>change({ratio:9/16}));
+add('تدوير 90 درجة',()=>change({rot:(edit.rot+90)%360}));add('قلب أفقي',()=>change({flip:!edit.flip}));
+add('أبيض وأسود',()=>change({filter:'grayscale(1)'}));add('زيادة السطوع',()=>change({filter:'brightness(1.15)'}));
+add('علامة نصية على الصورة',()=>change({mark:ask('النص','RGNOON')||''}));
+add('استعادة الصورة الأصلية',()=>{if(img){reset();draw()}});
+add('تنزيل الصورة بعد التعديل',()=>{if(!img)return say('اختر صورة أولًا');const a=el('a');a.href=cv.toDataURL(edit.type,edit.q);a.download='ad.'+edit.type.split('/')[1];a.click()});
+add('معاينة على هاتف',()=>{if(!img)return say('اختر صورة أولًا');const i=el('img');i.src=cv.toDataURL();i.style.cssText='width:260px;max-width:100%;border:10px solid #222;border-radius:30px';box('معاينة',i)});
+
+G('الأجهزة');
+add('سجل أجهزة المسجلين',()=>go('rgdevices'));
+add('رسم أنواع الأجهزة',()=>chart('device_type'));add('رسم أنظمة التشغيل',()=>chart('os'));add('رسم المتصفحات',()=>chart('browser'));
+add('أجهزة جديدة خلال 24 ساعة',()=>say('العدد في القائمة المحمّلة: '+devices.filter(d=>Date.now()-new Date(d.first_seen)<864e5).length));
+add('مستخدمون بأكثر من جهاز',()=>box('عدة أجهزة',Object.entries(count(devices,'user_label')).filter(x=>x[1]>1).map(x=>x.join(': ')).join('\n')||'لا يوجد في القائمة المحمّلة'));
+add('أجهزة غير نشطة 30 يومًا',()=>say('العدد في القائمة المحمّلة: '+devices.filter(d=>Date.now()-new Date(d.last_seen)>30*864e5).length));
+add('تصدير الأجهزة',()=>csv('devices.csv',shown().map(d=>[d.user_label,d.device_name,d.device_type,d.os,d.browser,d.first_seen,d.last_seen])));
+add('معلومات جهازي الحالي',()=>box('جهازك',navigator.userAgent+'\nالشاشة: '+screen.width+'×'+screen.height+'\nاللغة: '+navigator.language));
+
+G('إصلاح الأعطال');
+add('سجل أعطال التطبيق',()=>go('rgerrors'));
+add('الأعطال الأكثر تكرارًا',()=>box('التكرار',Object.entries(count(errors,'message')).sort((a,b)=>b[1]-a[1]).slice(0,10).map(x=>x[1]+' × '+x[0]).join('\n')||'افتح سجل الأعطال أولًا'));
+add('أعطال حسب الجهاز',()=>box('حسب الجهاز',Object.entries(count(errors,'device_name')).map(x=>x.join(': ')).join('\n')||'افتح سجل الأعطال أولًا'));
+add('تصدير الأعطال',()=>csv('errors.csv',errors.map(e=>[e.message,e.device_name,e.status,e.page,e.created_at])));
+add('إغلاق كل المعروض كمحلول',guard(async()=>{const ids=errors.filter(e=>e.status==='open').map(e=>e.id);if(!ids.length)return say('لا توجد أعطال مفتوحة محمّلة');if(!confirm('إغلاق '+ids.length+' عطل؟'))return;await ok(db().from('app_errors').update({status:'resolved'}).in('id',ids));loadErrors()}));
+add('حذف المحلولة',guard(async()=>{if(!confirm('حذف كل الأعطال المحلولة نهائيًا؟'))return;await ok(db().from('app_errors').delete().eq('status','resolved'));loadErrors()}));
+add('أخطاء لوحة الإدارة',()=>box('أخطاء هذه الجلسة',adminErrors.join('\n')||'لا توجد أخطاء'));
+add('إصلاح تعليق الواجهة',()=>{qa('.modal-backdrop.open').forEach(m=>m.classList.remove('open'));qa('.rg-over').forEach(m=>m.remove());document.body.style.overflow='';qa('tr[hidden],td[hidden],th[hidden]').forEach(x=>x.hidden=false);say('أعيد ضبط النوافذ والجداول')});
+add('إعادة ضبط الإعدادات',()=>{if(!confirm('مسح إعدادات الأدوات من هذا المتصفح؟'))return;Object.keys(localStorage).filter(k=>k.startsWith('rg_')).forEach(k=>localStorage.removeItem(k));location.reload()});
+add('إعادة تحميل نظيفة',async()=>{if(window.caches)for(const k of await caches.keys())await caches.delete(k);location.reload()});
+
+G('فحص النظام');
+add('فحص الإنترنت',()=>say(navigator.onLine?'متصل بالإنترنت':'غير متصل'));
+add('قياس سرعة الخادم',guard(async()=>{const t=performance.now();await ok(db().from('ad_media').select('ad_id').limit(1));say('زمن الاستجابة: '+Math.round(performance.now()-t)+' م.ث')}));
+const session=async()=>(await db().auth.getSession()).data.session;
+add('وقت انتهاء الجلسة',guard(async()=>{const s=await session();say(s?'تنتهي: '+fmt(s.expires_at*1000):'لا توجد جلسة')}));
+add('تجديد الجلسة',guard(async()=>{await ok(db().auth.refreshSession());say('تم تجديد الجلسة')}));
+const probe=async()=>{const out=[];for(const t of ['ad_media','user_devices','app_errors']){try{await ok(db().from(t).select('*',{head:true,count:'exact'}));out.push('✓ '+t)}catch(e){out.push('✗ '+t+' '+(e.message||''))}}return out.join('\n')};
+add('فحص جداول الإضافة',guard(async()=>box('الجداول',await probe())));
+add('فحص مساحة الصور',guard(async()=>{await ok(db().storage.from('ad-images').list('',{limit:1}));say('مساحة الصور تستجيب')}));
+add('فحص دعم المتصفح',()=>box('الدعم',['clipboard','serviceWorker','storage','mediaDevices'].map(k=>(k in navigator?'✓ ':'✗ ')+k).join('\n')));
+add('حجم الإعدادات المحلية',()=>say(Object.keys(localStorage).reduce((s,k)=>s+localStorage[k].length,0)+' حرف'));
+add('تقرير صحة كامل',guard(async()=>down('health.txt',[fmt(Date.now()),navigator.userAgent,'online: '+navigator.onLine,await probe(),...adminErrors].join('\n'))));
+add('زمن تحميل الصفحة',()=>say(Math.round(performance.getEntriesByType('navigation')[0].duration)+' م.ث'));
+
+G('الإنتاجية');
+const note=(k,t)=>()=>{const a=el('textarea',null,'rg-in');a.value=load(k,'');a.oninput=()=>save(k,a.value);box(t,a)};
+add('ملاحظات المدير',note('notes','ملاحظاتي'));add('قائمة المهام',note('todo','مهامي (سطر لكل مهمة)'));
+add('مؤقت تذكير',()=>{const m=+ask('بعد كم دقيقة؟','5');if(m>0){setTimeout(()=>alert('انتهى المؤقت'),m*6e4);say('بدأ المؤقت')}});
+add('التاريخ الهجري',()=>say(new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{dateStyle:'full'}).format(new Date())));
+add('توقيت الرياض',()=>say(new Date().toLocaleString('ar-SA',{timeZone:'Asia/Riyadh'})));
+add('عداد أحرف الإعلان',()=>{const s=ask('الصق النص');if(s)say(s.length+' من 1000 حرف')});
+add('قوالب إعلانية',()=>{const w=el('div');['عرض لفترة محدودة! سجّل الآن واستفد.','جديد في RGNOON: اكتشف الميزة الآن.','حدّث التطبيق للحصول على أفضل تجربة.'].forEach(t=>{const b=el('button',t,'btn');b.onclick=()=>copy(t);w.append(b)});box('انقر للنسخ',w)});
+add('منشئ رابط تتبع UTM',()=>{const u=ask('الرابط','https://');if(!u)return;try{const x=new URL(u);x.searchParams.set('utm_source','rgnoon');x.searchParams.set('utm_campaign',ask('اسم الحملة','ad')||'ad');copy(x.href)}catch{say('رابط غير صالح')}});
+add('فحص رابط الإعلان',()=>{const u=ask('الرابط');if(!u)return;try{const x=new URL(u);say(x.protocol==='https:'?'رابط HTTPS سليم الصيغة: '+x.hostname:'الرابط ليس HTTPS')}catch{say('رابط غير صالح')}});
+add('توليد كلمة مرور قوية',()=>{const c='abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#$%';copy([...crypto.getRandomValues(new Uint32Array(18))].map(n=>c[n%c.length]).join(''))});
+
+G('الأمان');
+T('تمويه البيانات الحساسة','rg-blur');
+let idle;const arm=()=>{clearTimeout(idle);if(toggles['rg-idle'])idle=setTimeout(()=>q('#signOutBtn').click(),15*6e4)};['click','keydown','touchstart'].forEach(e=>addEventListener(e,arm));
+T('خروج تلقائي بعد 15 دقيقة خمول','rg-idle',arm);
+T('تمويه عند مغادرة النافذة','rg-away',()=>{});document.addEventListener('visibilitychange',()=>{if(toggles['rg-away'])root.classList.toggle('rg-blur',document.hidden||!!toggles['rg-blur'])});
+T('تأكيد قبل إغلاق الصفحة','rg-leave',()=>{});addEventListener('beforeunload',e=>{if(toggles['rg-leave'])e.preventDefault()});
+add('إخفاء سريع للشاشة',()=>{const o=box('الشاشة مخفية','اضغط إغلاق للمتابعة (ليست قفلًا أمنيًا)');o.style.background='#0f1916'});
+add('مسح الحافظة',()=>copy(' '));
+add('الخروج من كل الأجهزة',guard(async()=>{if(confirm('إنهاء جلسات حسابك في كل الأجهزة؟'))await ok(db().auth.signOut({scope:'global'}))}));
+add('تغيير كلمة المرور',()=>{const i=el('input',null,'rg-in');i.type='password';i.placeholder='12 حرفًا على الأقل';i.autocomplete='new-password';const b=el('button','حفظ','btn primary'),w=el('div');w.append(i,b);const o=box('كلمة مرور جديدة',w);b.onclick=guard(async()=>{if(i.value.length<12)return say('قصيرة جدًا');await ok(db().auth.updateUser({password:i.value}));o.remove();say('تم تغيير كلمة المرور')})});
+add('نصائح أمان المدير',()=>box('الأمان','• فعّل المصادقة الثنائية لحسابي Supabase وGitHub\n• لا تضع مفتاح service_role في أي ملف\n• فعّل RLS على كل جدول\n• اعمل نسخة احتياطية دورية'));
+
+G('التنبيهات والمتابعة');
+add('سجل التنبيهات',()=>box('التنبيهات',history_.join('\n')||'لا يوجد'));
+T('تنبيه صوتي للأعطال الجديدة','rg-sound',()=>{});
+T('إشعارات المتصفح للأعطال','rg-notify',on=>{if(on&&window.Notification?.permission==='default')Notification.requestPermission()});
+T('تحديث تلقائي كل دقيقة','rg-refresh',()=>{});
+add('فحص الأعطال الجديدة الآن',()=>watch(true));
+add('ملخص اليوم',guard(async()=>{const since=new Date(new Date().setHours(0,0,0,0)).toISOString();const n=async(t,c)=>{const r=await db().from(t).select('*',{head:true,count:'exact'}).gte(c,since);if(r.error)throw r.error;return r.count};box('ملخص اليوم','أعطال: '+await n('app_errors','created_at')+'\nأجهزة جديدة: '+await n('user_devices','first_seen')+'\nصور إعلانات: '+await n('ad_media','created_at'))}));
+add('نسخ احتياطي للإعدادات',()=>down('rgnoon-settings.json',JSON.stringify(Object.fromEntries(Object.entries(localStorage).filter(x=>x[0].startsWith('rg_')))),'application/json'));
+add('استعادة الإعدادات',()=>{const i=el('input');i.type='file';i.accept='.json';i.onchange=guard(async()=>{const o=JSON.parse((await i.files[0].text()).replace(/^\ufeff/,''));Object.entries(o).filter(x=>x[0].startsWith('rg_')).forEach(x=>localStorage.setItem(...x));location.reload()});i.click()});
+add('مراسلة المطور',()=>CONTACT.includes('@')?location.href='mailto:'+CONTACT:say('أضف بريد المراسلة في ثابت CONTACT'));
+add('عن المطور',()=>box('المطور',DEV+'\n'+ABOUT));
+
+async function watch(manual){try{const r=await ok(db().from('app_errors').select('id').eq('status','open').order('id',{ascending:false}).limit(1));const top=r[0]?.id||0;if(seen!==null&&top>seen){say('وصل عطل جديد');if(toggles['rg-sound']){const a=new AudioContext(),o=a.createOscillator();o.connect(a.destination);o.start();o.stop(a.currentTime+.2)}if(toggles['rg-notify']&&window.Notification?.permission==='granted')new Notification('RGNOON: عطل جديد')}else if(manual)say(top?'لا جديد منذ آخر فحص':'لا توجد أعطال مفتوحة');seen=top}catch{if(manual)say('تعذر الفحص — تأكد من تشغيل ملف SQL وتسجيل الدخول')}}
+setInterval(()=>{if(document.hidden||!q('#authLayer').classList.contains('hidden'))return;if(toggles['rg-sound']||toggles['rg-notify'])watch();if(toggles['rg-refresh']){const id=current()?.id.slice(5);if(id==='rgerrors')loadErrors();else if(id==='rgdevices')loadDevices();else if(id==='overview')q('#refreshOverview').click()}},6e4);
+
+/* ---------- العرض ---------- */
+function use(f){const r=load('recent',[]).filter(n=>n!==f.n);save('recent',[f.n,...r].slice(0,8));f.run()}
+function listOf(ids){const w=el('div',null,'rg-grid');ids.forEach(n=>{const f=F[n-1];if(!f)return;const b=el('button',f.name,'btn');b.onclick=()=>{b.closest('.rg-over').remove();use(f)};w.append(b)});if(!w.childNodes.length)w.append(el('div','فارغة'));return w}
+function render(){const h=q('#rgList'),s=q('#rgFind').value.trim(),fav=load('fav',[]);h.replaceChildren();let g,grid;F.filter(f=>(f.name+f.group).includes(s)).forEach(f=>{if(f.group!==g){g=f.group;grid=el('div',null,'rg-grid');h.append(el('h3',g,'rg-h'),grid)}const c=el('div',null,'rg-tool'+(f.key&&toggles[f.key]?' on':'')),r=el('button',f.name,'run'),star=el('button',fav.includes(f.n)?'★':'☆');r.onclick=()=>use(f);star.title='مفضلة';star.onclick=()=>{const a=load('fav',[]);save('fav',a.includes(f.n)?a.filter(x=>x!==f.n):[...a,f.n]);render()};c.append(el('small',f.n),r,star);grid.append(c)})}
+function palette(){const i=el('input',null,'rg-in'),w=el('div'),l=el('div',null,'rg-grid');i.placeholder='اكتب اسم الميزة';let o;const upd=()=>{l.replaceChildren();F.filter(f=>f.name.includes(i.value)).slice(0,12).forEach(f=>{const b=el('button',f.name,'btn');b.onclick=()=>{o.remove();use(f)};l.append(b)})};i.oninput=upd;w.append(i,l);o=box('الأوامر',w);upd();i.focus()}
+function step(d){const b=qa('.nav button'),i=b.findIndex(x=>x.classList.contains('active'));b[(i+d+b.length)%b.length].click()}
+const fab=el('button','↑','rg-fab');fab.title='للأعلى';fab.onclick=()=>scrollTo({top:0,behavior:'smooth'});document.body.append(fab);
+const foot=el('footer',null,'rg-dev');foot.append('تطوير: ',el('b',DEV),el('br'),ABOUT);document.body.append(foot);
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.code==='KeyK'){e.preventDefault();palette()}else if(e.altKey&&e.code==='KeyD'){F[0].run()}else if(e.altKey&&/^Digit[1-9]$/.test(e.code)){qa('.nav button')[e.code.slice(5)-1]?.click()}else if(e.key==='Escape')qa('.rg-over').forEach(o=>o.remove())});
+document.addEventListener('dblclick',e=>{const td=e.target.closest('td');if(td&&toggles['rg-cell'])copy(td.innerText)});
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)save('page',b.dataset.page)});
+q('#rgFind').oninput=render;
+brand(load('brand','#117f73'));q('.layout').style.zoom=load('zoom',1);boot.forEach(f=>f());render();
+if(toggles['rg-remember'])go(load('page','overview'));
+window.RGPlus={features:F};
 })();
 </script>
 </body>
